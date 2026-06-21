@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viva Examiner Chatbot | AI Study Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 500px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #f8fafc;
+      overflow: hidden;
+      margin-top: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    }
+    
+    .chat-header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .chat-messages {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .message-bubble {
+      max-width: 80%;
+      padding: 0.85rem 1.1rem;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .message-bubble.examiner {
+      background: white;
+      color: var(--text);
+      align-self: flex-start;
+      border-top-left-radius: 4px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    
+    .message-bubble.student {
+      background: var(--primary);
+      color: white;
+      align-self: flex-end;
+      border-top-right-radius: 4px;
+      box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+    }
+    
+    .message-meta {
+      font-size: 0.75rem;
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .message-bubble.examiner .message-meta {
+      color: var(--primary);
+    }
+    
+    .message-bubble.student .message-meta {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .chat-input-area {
+      display: flex;
+      padding: 1rem;
+      background: white;
+      border-top: 1px solid var(--border);
+      gap: 0.75rem;
+      align-items: center;
+    }
+    
+    .chat-input-area input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .chat-input-area input:focus {
+      border-color: var(--primary);
+    }
+    
+    .chat-input-area button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    .chat-input-area button:hover {
+      background: var(--primary-hover, #4338ca);
+    }
+    
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.5rem 1rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      align-self: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--muted);
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+    
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-page" style="max-width: 800px;">
+    <section class="page-intro">
+      <p class="eyebrow">Interactive Viva</p>
+      <h1>Viva Exam Chatbot</h1>
+      <p class="muted">Start a real-time conversational oral exam with our AI examiner to test your understanding.</p>
+    </section>
+
+    <!-- Setup Panel -->
+    <section id="viva-setup" class="auth-form" style="margin-top: 1.5rem;">
+      <form id="viva-setup-form">
+        <label for="viva-topic">Enter Topic or Subject to start the exam</label>
+        <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+          <input id="viva-topic" type="text" placeholder="e.g. Data Structures, Photosynthesis, Thermodynamics" required style="flex: 1;" />
+          <button type="submit" class="primary" style="margin: 0; white-space: nowrap;">Start Viva Chat</button>
+        </div>
+      </form>
+      <div id="viva-msg" style="margin-top: 0.5rem; font-weight: 500;"></div>
+    </section>
+
+    <!-- Chatbot Window (Hidden initially until started) -->
+    <section id="viva-chat-section" style="display: none;">
+      <div class="chat-container">
+        <div class="chat-header">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 1.25rem;">🎤</span>
+            <div>
+              <span id="chat-topic-display">Topic</span>
+              <div style="font-size: 0.75rem; font-weight: normal; opacity: 0.9;">Viva Oral Examination</div>
+            </div>
+          </div>
+          <button id="end-viva-btn" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer;">Reset / New Topic</button>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages">
+          <!-- Messages will be injected here -->
+        </div>
+
+        <div id="chatbot-typing" style="display: none; margin-left: 1.5rem; margin-bottom: 0.5rem;">
+          <div class="typing-indicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+        </div>
+
+        <form id="chat-input-form" class="chat-input-area">
+          <input type="text" id="chat-input-message" placeholder="Type your answer or response..." autocomplete="off" required />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <p style="margin-top:2rem"><a href="/dashboard">Back to dashboard</a></p>
+  </main>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/viva.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | AI Study Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <p class="brand-label">AI Study</p>
+          <h1>Assistant</h1>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/upload">Upload Notes</a>
+        <a href="/quiz">Quiz Generator</a>
+        <a href="/viva">Viva Questions</a>
+        <a href="/planner">Study Planner</a>
+      </nav>
+      <button id="logout-btn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-header">
+        <div>
+          <p class="eyebrow">Hello there</p>
+          <h1>Welcome back, <span id="user-name">Student</span></h1>
+          <p class="muted">Your learning dashboard is ready with all the tools you need.</p>
+        </div>
+        <div class="header-pill">My Progress</div>
+      </header>
+
+      <section class="status-cards">
+        <article class="status-card">
+          <p>Notes uploaded</p>
+          <strong id="notes-count">0</strong>
+        </article>
+        <article class="status-card">
+          <p>Quizzes available</p>
+          <strong id="quiz-count">0</strong>
+        </article>
+        <article class="status-card">
+          <p>Plans active</p>
+          <strong id="plan-count">0</strong>
+        </article>
+      </section>
+
+      <section class="cards-grid">
+        <article class="card" role="button" onclick="location.href='/upload'">
+          <div class="card-icon">📄</div>
+          <h3>Upload Notes</h3>
+          <p>Upload your study material and keep everything in one place.</p>
+          <div class="card-cta">Open</div>
+        </article>
+
+        <article class="card" role="button" onclick="location.href='/quiz'">
+          <div class="card-icon">📝</div>
+          <h3>Quiz Generator</h3>
+          <p>Practice with smart quizzes created from your topics.</p>
+          <div class="card-cta">Generate</div>
+        </article>
+
+        <article class="card" role="button" onclick="location.href='/viva'">
+          <div class="card-icon">🎤</div>
+          <h3>Viva Questions</h3>
+          <p>Generate oral exam questions with easy, medium, and hard prompts.</p>
+          <div class="card-cta">Create</div>
+        </article>
+
+        <article class="card" role="button" onclick="location.href='/planner'">
+          <div class="card-icon">📅</div>
+          <h3>Study Planner</h3>
+          <p>Build a schedule using your exam date and subjects.</p>
+          <div class="card-cta">Plan</div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

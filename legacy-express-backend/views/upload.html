@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upload Notes | AI Study Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <h1>Upload Notes</h1>
+    <form id="upload-form" enctype="multipart/form-data">
+      <label>Select a PDF or text file</label>
+      <input id="note-file" name="note" type="file" accept="application/pdf,text/plain" required />
+      <button type="submit">Upload</button>
+      <div id="upload-msg" style="margin-top:.5rem" aria-live="polite"></div>
+    </form>
+    <p><a href="/dashboard">Back to dashboard</a></p>
+  </main>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      requireAuth('/');
+      const form = document.getElementById('upload-form');
+      const msg = document.getElementById('upload-msg');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById('note-file');
+        if (!fileInput.files.length) return;
+        const fd = new FormData();
+        fd.append('note', fileInput.files[0]);
+        msg.textContent = 'Uploading...';
+        try {
+          const user = getCurrentUser();
+          const userId = user ? user.id : 'guest';
+          const res = await fetch('/notes/upload', {
+            method: 'POST',
+            headers: {
+              'X-User-Id': userId
+            },
+            body: fd
+          });
+          const data = await res.json();
+          if (res.ok) {
+            msg.style.color = 'green';
+            msg.textContent = 'Uploaded: ' + data.originalname;
+            incrementStat('notes');
+          } else {
+            msg.style.color = 'crimson';
+            msg.textContent = data.error || 'Upload failed';
+          }
+        } catch (err) {
+          msg.style.color = 'crimson';
+          msg.textContent = 'Upload error';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

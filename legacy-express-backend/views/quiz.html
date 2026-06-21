@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Generator | AI Study Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="page-intro">
+      <p class="eyebrow">Quiz generator</p>
+      <h1>Create a quick practice quiz</h1>
+      <p class="muted">Enter a topic and generate 10 multiple-choice questions with score feedback.</p>
+    </section>
+
+    <section class="auth-form">
+      <p class="muted">Select one of your uploaded notes below to generate a 10-question MCQ quiz automatically.</p>
+      <div id="uploaded-notes" style="margin:1rem 0"></div>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <button id="generate-from-note" class="primary">Generate Quiz from Selected Note</button>
+        <div id="quiz-msg" aria-live="polite" class="muted" style="font-weight:700"></div>
+      </div>
+    </section>
+
+    <section id="quiz-area"></section>
+    <p class="muted" style="margin-top:1.5rem"><a href="/dashboard">Back to dashboard</a></p>
+  </main>
+  <script src="/js/auth.js"></script>
+  <script src="/js/quiz.js"></script>
+</body>
+</html>

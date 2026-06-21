@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup | AI Study Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <h1>Sign Up</h1>
+    <form id="signup-form">
+      <label>Name</label>
+      <input id="signup-name" type="text" required />
+      <label>Email</label>
+      <input id="signup-email" type="email" required />
+      <label>Password</label>
+      <input id="signup-password" type="password" required />
+      <button type="submit">Create account</button>
+      <div id="signup-msg" aria-live="polite" style="margin-top:.5rem"></div>
+    </form>
+    <p>Already registered? <a href="/">Login</a></p>
+  </main>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | AI Study Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <h1>Login</h1>
+    <form id="login-form">
+      <label>Email</label>
+      <input id="login-email" type="email" required />
+      <label>Password</label>
+      <input id="login-password" type="password" required />
+      <button type="submit">Login</button>
+      <div id="login-msg" aria-live="polite" style="margin-top:.5rem"></div>
+    </form>
+    <p>Don't have an account? <a href="/signup">Sign up</a></p>
+  </main>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

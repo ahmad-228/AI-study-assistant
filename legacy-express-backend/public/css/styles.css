@@ -1,0 +1,453 @@
+:root {
+  --bg: #f5f7ff;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+  --border: #e5e7eb;
+  --shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 1rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(79, 70, 229, 0.5);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.page-shell,
+.auth-page,
+.planner-panel,
+.section-card,
+.schedule-card,
+.question-card,
+.saved-plan {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.auth-page,
+.page-shell {
+  max-width: 1080px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+.auth-page {
+  max-width: 520px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0;
+}
+
+p {
+  line-height: 1.75;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.hero-card,
+.status-card,
+.card,
+.section-card,
+.schedule-card,
+.question-card,
+.saved-plan {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-card:hover,
+.status-card:hover,
+.card:hover,
+.section-card:hover,
+.schedule-card:hover,
+.question-card:hover,
+.saved-plan:hover {
+  transform: translateY(-4px);
+}
+
+button.primary {
+  width: fit-content;
+  padding: 0.95rem 1.5rem;
+  border-radius: 16px;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.18);
+}
+
+button.secondary {
+  background: #f3f4f6;
+  color: var(--text);
+}
+
+button.danger {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+header.app-header,
+.main-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+header.app-header h1,
+.main-header h1 {
+  font-size: clamp(1.8rem, 2.4vw, 3rem);
+}
+
+header.app-header nav a {
+  margin-left: 1rem;
+}
+
+.page-intro {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  max-width: 1300px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.sidebar {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.brand-label {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.sidebar h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.side-nav {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.side-nav a,
+.logout-btn {
+  display: block;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  color: var(--text);
+  background: transparent;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.side-nav a:hover,
+.logout-btn:hover {
+  background: #eef2ff;
+}
+
+.side-nav a.active {
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+}
+
+.logout-btn {
+  border: none;
+  background: #f8fafc;
+  color: var(--text);
+}
+
+.main-content {
+  padding: 1rem 0;
+}
+
+.status-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-card,
+.card,
+.section-card,
+.schedule-card,
+.question-card,
+.saved-plan {
+  padding: 1.5rem;
+}
+
+.status-card {
+  background: #eef2ff;
+  border-color: transparent;
+}
+
+.status-card p {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+.status-card strong {
+  font-size: 2rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-icon {
+  font-size: 2rem;
+}
+
+.card h3 {
+  margin: 0.9rem 0 0.5rem;
+}
+
+.card p {
+  color: var(--muted);
+  flex: 1;
+}
+
+.card-cta {
+  width: fit-content;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.auth-page form,
+.planner-form,
+.form-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-page h1,
+.planner-panel h1 {
+  margin-bottom: 0.5rem;
+}
+
+.auth-page p,
+.planner-panel p,
+.page-intro p {
+  margin-top: 0;
+}
+
+.auth-page button,
+.planner-form button,
+.planner-actions button {
+  width: fit-content;
+}
+
+.planner-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.planner-page form {
+  background: var(--surface);
+  padding: 1.5rem;
+}
+
+.planner-msg {
+  font-weight: 700;
+  margin-top: -0.5rem;
+}
+
+.schedule-preview,
+.planner-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.schedule-card {
+  background: #f8fafc;
+}
+
+.schedule-card ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.schedule-card li {
+  margin-bottom: 0.5rem;
+}
+
+.saved-plan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.planner-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.planner-actions button {
+  width: auto;
+}
+
+.question-card {
+  min-height: 170px;
+}
+
+.question-tag {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .status-cards,
+  .cards-grid,
+  .generator-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .auth-page,
+  .page-shell,
+  .planner-panel {
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+  .sidebar {
+    position: relative;
+    top: 0;
+    padding: 1rem;
+  }
+  .card-cta {
+    width: 100%;
+    text-align: center;
+  }
+  .side-nav a,
+  .logout-btn {
+    padding: 0.95rem 1rem;
+  }
+}

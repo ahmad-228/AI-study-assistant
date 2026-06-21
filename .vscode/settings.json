@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^cd \"c:\\\\Users\\\\Bismillah\\\\OneDrive\\\\Desktop\\\\Study assistant\"; node -e \"const fs=require\\('fs'\\); const path=require\\('path'\\); const base=path\\.join\\(process\\.cwd\\(\\),'node_modules','pdfjs-dist','legacy','build'\\); const items=fs\\.readdirSync\\(base\\); console\\.log\\('build entries',items\\); const walk=\\(dir\\)=>\\{ const names=\\[\\]; for\\(const name of fs\\.readdirSync\\(dir\\)\\)\\{ const full=path\\.join\\(dir,name\\); if\\(fs\\.statSync\\(full\\)\\.isDirectory\\(\\)\\) names\\.push\\(\\.\\.\\.walk\\(full\\)\\); else names\\.push\\(full\\); \\} return names; \\}; console\\.log\\('all files', walk\\(base\\)\\.filter\\(f=>f\\.includes\\('pdf'\\)\\|\\|f\\.includes\\('worker'\\)\\)\\.slice\\(0,50\\)\\);\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
